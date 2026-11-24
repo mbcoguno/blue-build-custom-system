@@ -32,6 +32,8 @@ modules:
       - usbcore.autosuspend=-1
       # Use full kernel preemption.
       - preempt=full
+      # Set Graphics Translation Tables (GTT) to 22GiB.
+      - ttm.pages_limit=5767168
 
   - type: fonts
     fonts:
