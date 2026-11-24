@@ -41,10 +41,30 @@ modules:
         - CascadiaCode
         - ZedMono
 
+  # rpm-ostree 2026.3 installs in container mode only if
+  # /sysroot/ostree/repo/config sets mode=bare-split-xattrs, but the base
+  # image is rechunked by chunkah with /sysroot pruned, so bling's
+  # `rpm-ostree install` fails with "This system was not booted via
+  # libostree". Write that file for bling only; CI's chunkah prunes
+  # /sysroot from this image too. Remove this module and the one after
+  # bling once the base image's rpm-ostree has coreos/rpm-ostree commit
+  # df97f1fbbdf8 (not in v2026.3) or bling's 1Password installer stops
+  # calling rpm-ostree (blue-build/modules#576), and along with bling if
+  # 1Password is dropped.
+  - type: script
+    snippets:
+      - "install -d /sysroot/ostree/repo && echo '[core]' > /sysroot/ostree/repo/config && echo 'mode=bare-split-xattrs' >> /sysroot/ostree/repo/config"
+
   # TODO: Use "ublue-os/tap/1password-gui-linux" and "1password-cli" casks instead.
   - type: bling
     install:
       - 1password
+
+  # Delete the repo config written before bling, so later modules see the
+  # base image's empty /sysroot.
+  - type: script
+    snippets:
+      - "rm -rf /sysroot/ostree"
 
   # After setup, it can diable automatic setup via `bluebuild-flatpak-manager disable all`.
   - type: default-flatpaks
