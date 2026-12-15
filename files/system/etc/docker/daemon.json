@@ -6,6 +6,11 @@
     "containerd-snapshotter": true
   },
   "ipv6": true,
+  "runtimes": {
+    "krun": {
+      "path": "/usr/bin/krun"
+    }
+  },
   "firewall-backend": "nftables",
   "userns-remap": "",
   "live-restore": true
