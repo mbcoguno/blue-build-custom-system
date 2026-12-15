@@ -131,6 +131,8 @@ modules:
         - whipper
         - et
         - timg
+        # https://github.com/containers/crun/blob/main/krun.1.md
+        - crun-krun
         # https://github.com/ublue-os/bazzite/issues/2996
         # https://github.com/ublue-os/bazzite/issues/6101
         - fcitx5-table-extra
