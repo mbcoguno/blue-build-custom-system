@@ -3,6 +3,7 @@ brew "git-delta"
 brew "mise"
 brew "fnox"
 brew "mosh"  # Usage: `mosh --server="/usr/bin/systemd-run --scope --user /var/home/linuxbrew/.linuxbrew/bin/mosh-server" -- bazzite@<bazzite-ip>`
+brew "zellij"
 brew "syncthing"
 brew "neovim"
 brew "sops"
@@ -13,6 +14,7 @@ brew "uv"
 brew "gpatch"
 brew "nut"
 brew "fdk-aac"
+brew "viu"
 brew "nono"
 
 # brew "LizardByte/homebrew/sunshine"  # Use `ujust setup-subshine`.
