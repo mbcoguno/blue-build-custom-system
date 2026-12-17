@@ -2,7 +2,7 @@ name: bluebuild
 on:
   schedule:
     - cron:
-        "27 20 * * *" # build at 20:27 UTC every day
+        "00 19 * * *" # build at 19:00 UTC every day
   push:
     paths-ignore: # don't rebuild if only documentation has changed
       - "**.md"
